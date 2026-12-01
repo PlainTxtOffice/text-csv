@@ -1,11 +1,8 @@
----
-last_updated: 2026-12-01
----
-
+<!-- last_updated: 2026-12-01 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/icons/icon-github-readme.svg" alt="Text CSV app icon" width="128">
+  <img src="assets/icons/icon-github-readme.svg" alt="Text CSV app icon" width="96">
 </p>
 
 <h1 align="center">Text CSV</h1>
@@ -16,21 +13,13 @@ last_updated: 2026-12-01
 </p>
 
 <p align="center">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-Proprietary-red" alt="License: Proprietary">
-  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
 </p>
 <!-- rumdl-enable MD033 MD041 -->
 
 ---
 
 ## About
-
-**Development status:** Since 2026-12-01, Text CSV is developed as a desktop
-app. The Windows version has no public download yet. The Android app and
-the iPhone app were withdrawn from Google Play and the App Store on
-2026-12-01. They stay usable where they are already installed and get no
-further updates.
 
 Spreadsheet programs often change CSV data on the way in, for example by
 dropping leading zeroes or turning values into dates and formulas. Text CSV
@@ -50,6 +39,10 @@ UTF-8 CSV wherever you choose.
 - Copy and paste cell ranges, clear cells, edit multiline cells, rename
   documents, and use keyboard shortcuts.
 - Keep documents on your device; Text CSV does not send them over the network.
+
+## Download
+
+Text CSV is in development and has no public download yet.
 
 ## User Manual
 
