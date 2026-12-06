@@ -39,15 +39,16 @@ UTF-8 CSV wherever you choose.
 - Copy and paste cell ranges, clear cells, edit multiline cells, rename
   documents, and use keyboard shortcuts.
 - Keep documents on your device; Text CSV does not send them over the network.
-- On Android, Text CSV Premium, a monthly or yearly Google Play subscription,
-  lifts the three-document limit and adds find and replace, sorting, filtering,
-  removing duplicate rows, moving, splitting and merging columns, and TSV or
-  Markdown export.
+- On iPhone and Android, Text CSV Premium, a monthly or yearly subscription
+  through the App Store or Google Play, lifts the three-document limit and adds
+  find and replace, sorting, filtering, removing duplicate rows, moving,
+  splitting and merging columns, and TSV or Markdown export.
 
 ## Download
 
 | Platform | Download | Notes |
 | --- | --- | --- |
+| iPhone | [App Store](https://apps.apple.com/app/id6843530171) | iOS 26.2 or later |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.textcsv) | Android 8.0 or later |
 
 ## User Manual
@@ -60,5 +61,5 @@ troubleshooting.
 Send bug reports and feature requests to
 [feedback@plaintxtoffice.com](mailto:feedback@plaintxtoffice.com) or through the
 [contact page](https://plaintxtoffice.com/contact/). In the app, choose
-**Help > Send Feedback...** on Windows, or tap **Feedback** in the top bar on
-Android.
+**Help > Send Feedback...** on Windows, tap **Send Feedback** in the document
+list on iPhone, or tap **Feedback** in the top bar on Android.
