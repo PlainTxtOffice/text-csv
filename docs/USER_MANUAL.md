@@ -1,8 +1,10 @@
 ---
-last_updated: 2026-12-01
+last_updated: 2026-12-05
 version: 7.0.0
 product_versions:
   windows: "1.0.0"
+  ios: "1.0.1"
+  android: "1.0.1"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -15,10 +17,10 @@ It is for anyone who needs to view or change delimited text files without a
 full spreadsheet program. It supports import, cell editing, row and column
 operations, saving, export, and recovery of unsaved edits.
 
-Text CSV is a Windows desktop app. It is in development and has no version
-available to download yet; this manual describes how it works. The Android and
-iPhone apps were withdrawn from Google Play and the App Store on 2026-12-01
-and are no longer covered by this manual.
+This manual covers the Windows desktop app, which is in development and has no
+version available to download yet. The Android app is on Google Play again
+since 2026-12-05, and the iPhone app is coming back to the App Store; this
+manual does not cover them yet.
 <!-- Verified from: app registry dev-docs/APPS.md [Published Apps, Store Status]; GitHub releases (none); platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/app.py -->
 
 ## Installation and Setup
