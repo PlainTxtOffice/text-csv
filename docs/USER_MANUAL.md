@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-12-05
-version: 7.0.0
+last_updated: 2026-12-15
+version: 7.0.1
 product_versions:
   windows: "1.0.0"
-  ios: "1.0.1"
-  android: "1.0.1"
+  ios: "1.2.1"
+  android: "1.2.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -12,15 +12,15 @@ generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 
 ## Overview
 
-Text CSV edits CSV and TSV documents as plain text in a local document library.
+TextCSV edits CSV and TSV documents as plain text in a local document library.
 It is for anyone who needs to view or change delimited text files without a
 full spreadsheet program. It supports import, cell editing, row and column
 operations, saving, export, and recovery of unsaved edits.
 
 This manual covers the Windows desktop app, which is in development and has no
 version available to download yet. The Android app is on Google Play again
-since 2026-12-05, and the iPhone app is coming back to the App Store; this
-manual does not cover them yet.
+since 2026-12-05, and the iPhone app has been on the App Store since
+2026-12-06; this manual does not cover them yet.
 <!-- Verified from: app registry dev-docs/APPS.md [Published Apps, Store Status]; GitHub releases (none); platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/app.py -->
 
 ## Installation and Setup
@@ -35,7 +35,7 @@ so it cannot be installed.
 
 ### Launch and close the app
 
-When Text CSV starts, the window opens with the status **Opening library…**,
+When TextCSV starts, the window opens with the status **Opening library…**,
 then shows **Create a document or import a CSV/TSV file.** A file named on the
 command line is imported as a library copy. Without arguments, an interactive
 terminal offers **1. Desktop GUI (--gui)** or **q. Quit**. A launch without a
@@ -131,7 +131,7 @@ If the app is forced to close before then, the latest change can be lost.
 
 ## Settings and Preferences
 
-Text CSV has no user-editable settings. Sidebar and column widths can be
+TextCSV has no user-editable settings. Sidebar and column widths can be
 adjusted while the app is open; they reset when it restarts.
 <!-- Verified from: platform/windows/text_csv/ui/gui/views/window.py; platform/windows/text_csv/ui/gui/app.py -->
 
@@ -144,7 +144,7 @@ adjusted while the app is open; they reset when it restarts.
 1. Edit the new library copy. Importing the same file again creates another
    copy. The original file is never changed.
 
-Text CSV chooses commas or tabs by counting separators outside quotes in the
+TextCSV chooses commas or tabs by counting separators outside quotes in the
 first record. Quoted separators, escaped quotes, and line breaks inside quoted
 cells are supported. Shorter rows are padded with empty cells. A UTF-8 byte
 order mark is accepted. No column names are required. For example:
@@ -190,7 +190,7 @@ The remaining **File** and **Grid** commands have no shortcuts.
 
 ### Terminal options
 
-Text CSV accepts these command-line options.
+TextCSV accepts these command-line options.
 
 | Command or option | Accepted values | What it does |
 | --- | --- | --- |
@@ -209,7 +209,7 @@ There is no separate command-line editing mode.
 | Imported originals and exported files | They stay where you chose. |
 
 Do not edit library or recovery files by hand. Export a CSV to get an editable
-copy. Text CSV does not send documents over the network.
+copy. TextCSV does not send documents over the network.
 <!-- Verified from: platform/windows/text_csv/config/path_handler.py [resolve_storage, DATA_DIR]; platform/windows/text_csv/main.py; platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/app.py [Privacy] -->
 
 ## Troubleshooting
@@ -232,22 +232,30 @@ Export writes a new file where you choose.
 **Does exporting save my changes?** No. Choose **Save** separately.
 <!-- Verified from: platform/windows/text_csv/ui/gui/events/library.py [export] -->
 
-**Can I undo a change?** No. Text CSV has no undo history. **File > Reload
+**Can I undo a change?** No. TextCSV has no undo history. **File > Reload
 saved copy** discards all edits since the last save.
 <!-- Verified from: platform/windows/text_csv/ui/gui/app.py; platform/windows/text_csv/ui/gui/events/editor.py [reload] -->
 
 ## Feedback
 
 Send bug reports and feature requests by email to
-<feedback@plaintxtoffice.com> or through the contact page at
-<https://plaintxtoffice.com/contact/>.
+<feedback@plaintxtoffice.com> or through the feedback form at
+<https://plaintxtoffice.com/feedback/>.
 
-In the app, choose **Help > Send Feedback...**. **Report a Bug** and **Request
-a Feature** open a draft in your email app with your app version and Windows
-version filled in, and **Open Contact Form** opens the contact form in your
-browser. Your documents are never included, and nothing is sent until you send
-it.
+In the app, choose **Send Feedback...** on the toolbar, **Help > Send
+Feedback...**, or **Send Feedback** in the About window. **Report a Bug** and
+**Request a Feature** open a draft in your email app with your app version and
+Windows version filled in, and **Use the Web Form** opens the feedback form in
+your browser. Your documents are never included, and nothing is sent until you
+send it.
 <!-- Verified from: platform/windows/text_csv/ui/gui/app.py; platform/windows/text_csv/ui/gui/feedback.py [add_feedback_action, _INTRO] -->
+
+## About TextCSV
+
+Choose **Help > About TextCSV** to see the app icon, name, and version, with
+links to the TextCSV website, Privacy Policy, Terms of Service, and this User
+Manual on GitHub, and a **Send Feedback** button.
+<!-- Verified from: platform/windows/text_csv/ui/gui/views/about.py [AboutDialog, ABOUT_LINKS] -->
 
 ## Glossary
 
