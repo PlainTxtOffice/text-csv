@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 version: 7.0.1
 product_versions:
-  windows: "1.0.0"
-  ios: "1.2.1"
-  android: "1.2.0"
+  windows: "1.1.0"
+  ios: "1.3.0"
+  android: "1.3.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -17,19 +17,18 @@ It is for anyone who needs to view or change delimited text files without a
 full spreadsheet program. It supports import, cell editing, row and column
 operations, saving, export, and recovery of unsaved edits.
 
-This manual covers the Windows desktop app, which is in development and has no
-version available to download yet. The Android app is on Google Play again
-since 2026-12-05, and the iPhone app has been on the App Store since
-2026-12-06; this manual does not cover them yet.
-<!-- Verified from: app registry dev-docs/APPS.md [Published Apps, Store Status]; GitHub releases (none); platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/app.py -->
+This manual covers the Windows desktop app, which is on the Microsoft Store.
+TextCSV is also on Google Play for Android and on the App Store for iPhone;
+this manual covers only their Appearance setting so far.
+<!-- Verified from: store release status from the TextCSV session, 2026-12-16; platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/app.py -->
 
 ## Installation and Setup
 
 ### Install the app
 
-The Windows version is in development. It has no download or installer yet,
-so it cannot be installed.
-<!-- Verified from: app registry dev-docs/APPS.md [Published Apps: Windows Code]; GitHub releases (none) -->
+Install TextCSV from the Microsoft Store. Microsoft Store downloads update
+automatically.
+<!-- Verified from: store release status from the TextCSV session, 2026-12-16; platform/windows/scripts/msix/build_msix.ps1 -->
 
 ## Starting the Program
 
@@ -56,11 +55,13 @@ first; if the save fails, the window stays open.
   the divider to resize the sidebar.
 - The window title shows the document name and size. A leading `*` means the
   document has unsaved changes.
-- The **File**, **Edit**, and **Grid** menus hold all commands. The toolbar
-  repeats **New**, **Import**, **Save**, **Export CSV**, **Add row**, and **Add
-  column**. Right-click a cell for grid commands.
+- The **File**, **Edit**, **Grid**, and **Help** menus hold all commands. The
+  toolbar repeats **New**, **Import**, **Save**, **Export CSV**, **Add row**,
+  and **Add column**. Right-click a cell for grid commands.
 - The status bar at the bottom reports save and recovery results.
 - **Help > Privacy** explains local storage and shows the library location.
+- **Help > Keyboard Shortcuts** lists every keyboard shortcut, read from the
+  menus.
 <!-- Verified from: platform/windows/text_csv/ui/gui/views/window.py; platform/windows/text_csv/ui/gui/app.py [build_window]; platform/windows/text_csv/ui/gui/events/library.py [refresh]; platform/windows/text_csv/ui/gui/events/editor.py [title] -->
 
 ## Everyday Tasks
@@ -131,29 +132,69 @@ If the app is forced to close before then, the latest change can be lost.
 
 ## Settings and Preferences
 
-TextCSV has no user-editable settings. Sidebar and column widths can be
-adjusted while the app is open; they reset when it restarts.
-<!-- Verified from: platform/windows/text_csv/ui/gui/views/window.py; platform/windows/text_csv/ui/gui/app.py -->
+To open Settings, choose **File > Settings**, or press Ctrl and the comma key
+(Ctrl+,).
+
+| Setting | What it does | Values | Default |
+| --- | --- | --- | --- |
+| Appearance | Sets the app's colors | System, Light, or Dark | System, which follows Windows |
+
+TextCSV saves your choice in `settings.json` in its data folder and applies it
+at once and at every start. Settings also has **Send Feedback** and **About
+TextCSV**. Sidebar and column widths can be adjusted while the app is open;
+they reset when it restarts.
+<!-- Verified from: platform/windows/text_csv/ui/gui/settings_dialog.py; platform/windows/text_csv/config/settings.py; platform/windows/text_csv/ui/gui/appearance.py; platform/windows/text_csv/ui/gui/app.py -->
+
+### Appearance on iPhone and Android
+
+In the iPhone and Android apps, open **Settings** and choose **Appearance**:
+System, Light, or Dark. System, the default, follows your phone's setting. The
+app saves your choice and applies it at once and at every start.
+<!-- Verified from: platform/ios/text_csv/Support/SettingsView.swift; platform/ios/text_csv/Support/Appearance.swift; platform/android/app/src/main/res/values/strings.xml [appearance] -->
 
 ## Importing and Exporting
 
 ### Import a document
 
 1. Choose **Import**.
-1. Select a UTF-8 CSV, TSV, or plain text file.
+1. Select a CSV, TSV, or plain text file.
 1. Edit the new library copy. Importing the same file again creates another
    copy. The original file is never changed.
 
-TextCSV chooses commas or tabs by counting separators outside quotes in the
-first record. Quoted separators, escaped quotes, and line breaks inside quoted
-cells are supported. Shorter rows are padded with empty cells. A UTF-8 byte
-order mark is accepted. No column names are required. For example:
+TextCSV works out the separator, a comma, tab, semicolon, or pipe, by
+counting separators outside quotes in the first five records. It also works out
+the encoding: UTF-8, UTF-16 with or without a byte order mark, or Windows-1252.
+Quoted separators, escaped quotes, and line breaks inside quoted cells are
+supported. Shorter rows are padded with empty cells. No column names are
+required. If TextCSV guesses wrong, use
+[Import with options](#import-with-options). For example:
 
 ```csv
 Name,Notes
 Example,"Text with a comma, preserved"
 ```
-<!-- Verified from: platform/windows/text_csv/domains/document/codec.py; platform/windows/text_csv/adapters/files.py [read_text]; platform/windows/text_csv/application/documents.py [import_file] -->
+<!-- Verified from: platform/windows/text_csv/domains/document/codec.py; platform/windows/text_csv/adapters/files.py [read_import]; platform/windows/text_csv/application/documents.py [import_file] -->
+
+### Import with options
+
+Use Import with Options when TextCSV reads a file with the wrong separator or
+the wrong characters.
+
+1. Choose **File > Import with Options**, or press Ctrl+Shift+I.
+1. Select a CSV, TSV, or plain text file.
+1. In **Separator**, choose Comma, Tab, Semicolon, or Pipe. **Automatic** shows
+   the separator TextCSV found.
+1. In **Text encoding**, choose UTF-8, UTF-16, or Western (Windows-1252).
+   **Automatic** shows the encoding TextCSV found.
+1. Check the preview, which shows the first five rows and six columns as your
+   choices read them.
+1. Choose **Import**. The new copy opens in the editor.
+
+Your choices apply to this import only. To read the file another way later,
+import it again. If an encoding can't read the file, TextCSV says so in place
+of the preview and turns off **Import**, and nothing is added to your library.
+The original file is never changed.
+<!-- Verified from: platform/windows/text_csv/ui/gui/import_options.py; platform/windows/text_csv/application/imports.py; platform/windows/text_csv/adapters/files.py [decode_chosen]; platform/windows/text_csv/ui/gui/app.py -->
 
 ### Export a CSV copy
 
@@ -176,6 +217,8 @@ unchanged.**
 | --- | --- | --- |
 | Ctrl+N | File > New | Create a document |
 | Ctrl+O | File > Import | Import a file |
+| Ctrl+Shift+I | File > Import with Options | Import a file with a chosen separator and encoding |
+| Ctrl+, | File > Settings | Open Settings |
 | Ctrl+S | File > Save | Save in the app library |
 | Ctrl+Shift+S | File > Export CSV | Export a CSV copy |
 | F2 | File > Rename | Rename the current document |
@@ -184,8 +227,10 @@ unchanged.**
 | Ctrl+V | Edit > Paste | Paste CSV or TSV text |
 | Delete | Edit > Clear cells | Clear selected cells |
 | Ctrl+Enter | Edit > Edit multiline cell | Edit a cell with line breaks |
+| Ctrl+/ | Help > Keyboard Shortcuts | List every keyboard shortcut |
 
-The remaining **File** and **Grid** commands have no shortcuts.
+The remaining menu commands have no shortcuts. **Help > Keyboard Shortcuts**
+also lists the grid's own keys, such as Tab, Enter, and Esc.
 <!-- Verified from: platform/windows/text_csv/ui/gui/app.py [build_window] -->
 
 ### Terminal options
@@ -194,7 +239,7 @@ TextCSV accepts these command-line options.
 
 | Command or option | Accepted values | What it does |
 | --- | --- | --- |
-| `FILE` | Path to a UTF-8 CSV or TSV file | Import the file and open the desktop app |
+| `FILE` | Path to a CSV or TSV file | Import the file and open the desktop app |
 | `--gui` | None | Open the desktop app without the startup menu |
 | `-h`, `--help` | None | Show usage and exit |
 
@@ -205,7 +250,7 @@ There is no separate command-line editing mode.
 
 | Data | Files and locations |
 | --- | --- |
-| Library and recovery drafts | `library.sqlite3` and `recovery/*.json` in the `data` folder under `%LOCALAPPDATA%/text-csv/`; a portable build keeps them under a `text-csv-data` folder beside the program. **Help > Privacy** shows the location. |
+| Library, recovery drafts, and settings | `library.sqlite3`, `recovery/*.json`, and `settings.json` in the `data` folder under `%LOCALAPPDATA%/text-csv/`; a portable build keeps them under a `text-csv-data` folder beside the program. **Help > Privacy** shows the location. |
 | Imported originals and exported files | They stay where you chose. |
 
 Do not edit library or recovery files by hand. Export a CSV to get an editable
@@ -219,9 +264,9 @@ copy. TextCSV does not send documents over the network.
 | Library cannot open | Storage is unavailable, full, or not permitted | Make space or fix permissions, then choose **File > Retry opening library**. Export readable recovery drafts if needed. |
 | **Could not complete operation** after Save or Export | The save or file operation failed | Keep the document open, fix storage access, and retry Save, or export your edits. |
 | Status says the saved copy changed | The library copy changed after you opened it | Export your edits, then reload the saved copy. |
-| **Could not complete operation** after Import | The file is not readable UTF-8 text | Save the file as UTF-8 CSV or TSV and import again. |
+| Cells are not split into columns, or characters look wrong, after Import | TextCSV guessed the separator or encoding wrong, or the file uses one it doesn't read | Choose **File > Import with Options** and pick the separator and text encoding. If none fits, save the file as UTF-8 CSV from the program that made it, and import again. |
 | **Recovery unavailable** in the status | Recovery drafts cannot be written | Keep the document open until Save or Export succeeds. |
-<!-- Verified from: platform/windows/text_csv/ui/gui/events/editor.py [run]; platform/windows/text_csv/adapters/files.py [read_text]; platform/windows/text_csv/application/documents.py -->
+<!-- Verified from: platform/windows/text_csv/ui/gui/events/editor.py [run]; platform/windows/text_csv/adapters/files.py [read_import]; platform/windows/text_csv/application/documents.py; platform/windows/text_csv/ui/gui/import_options.py -->
 
 ## FAQ
 

@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-15 -->
+<!-- last_updated: 2026-12-17 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -31,10 +31,9 @@ UTF-8 CSV wherever you choose.
 
 - Extremely fast with large files: on iPhone and Android, open and edit files
   with a million rows, and typing and undo stay instant.
-- Import CSV, TSV, and plain text files, with commas or tabs detected
-  automatically. On iPhone and Android, semicolons and pipes and UTF-16 or
-  Windows-1252 text are detected too, and **Import with Options** lets you
-  choose the separator and text encoding.
+- Import CSV, TSV, and plain text files. Commas, tabs, semicolons, and pipes,
+  and UTF-8, UTF-16, or Windows-1252 text, are detected automatically, and
+  **Import with Options** lets you choose the separator and text encoding.
 - Edit cells as plain text, with no formulas or number conversion.
 - Add, insert, and delete rows and columns.
 - Save documents in a local library and export UTF-8 CSV copies.
@@ -56,9 +55,9 @@ UTF-8 CSV wherever you choose.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| iPhone | [App Store](https://apps.apple.com/app/id6843530171) | Version 1.2.1, iOS 26.2 or later |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.textcsv) | Version 1.2.0, Android 8.0 or later |
-| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9NS5QC8GFS87) | Version 1.0.0, Windows 10 version 1809 or later |
+| iPhone | [App Store](https://apps.apple.com/app/id6843530171) | Version 1.3.0, iOS 26.2 or later |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.textcsv) | Version 1.3.0, Android 8.0 or later |
+| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9NS5QC8GFS87) | Version 1.1.0, Windows 10 version 1809 or later |
 
 ## User Manual
 
